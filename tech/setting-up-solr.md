@@ -15,7 +15,7 @@ image. If this is not possible, there are also some instructions below on direct
 
 ## Using the Docker Image
 
-Using Docker provides the easiest solution to running Solr for SEEK, using the official _solr:9.10.1_ image. The SEEK-specific configuration is mounted directly from your installation directory, and the configuration of the existing _seek_ core is refreshed from it each time the container is started, so any configuration updates are picked up when the container is restarted.
+Using Docker provides the easiest solution to running Solr for SEEK, using the official _solr:9.11.0_ image. The SEEK-specific configuration is mounted directly from your installation directory, and the configuration of the existing _seek_ core is refreshed from it each time the container is started, so any configuration updates are picked up when the container is restarted.
 
 You first need to have [Docker installed](docker/docker-install). We provide example scripts for managing the Solr service, which should be run from the root directory of your SEEK installation:
 
@@ -48,7 +48,7 @@ bundle exec rake seek:reindex_all
 
 The following describes the steps for installing and setting up Solr on Ubuntu 24.04, but the process should be the same for
 all Debian based distributions, and very similar for others. It is based on the guide found at [https://tecadmin.net/install-apache-solr-on-ubuntu-20-04/](https://tecadmin.net/install-apache-solr-on-ubuntu-20-04/) 
-but the following steps have been updated for solr 9.10.1.
+but the following steps have been updated for solr 9.11.0.
 
 First you should make sure Java 21 is installed. OpenJDK is fine
 
@@ -73,9 +73,9 @@ The next step is to download and install Solr into _/opt/_, and set it up as a s
 
 ```bash
 cd /opt
-sudo wget https://downloads.apache.org/solr/solr/9.10.1/solr-9.10.1.tgz
-sudo tar xzf solr-9.10.1.tgz solr-9.10.1/bin/install_solr_service.sh --strip-components=2
-sudo bash ./install_solr_service.sh solr-9.10.1.tgz
+sudo wget https://downloads.apache.org/solr/solr/9.11.0/solr-9.11.0.tgz
+sudo tar xzf solr-9.11.0.tgz solr-9.11.0/bin/install_solr_service.sh --strip-components=2
+sudo bash ./install_solr_service.sh solr-9.11.0.tgz
 ```
 
 The services can be stopped and started the usual way with
@@ -139,7 +139,7 @@ The config is copied to `/tmp` and ownership set to the `solr` user before runni
 
 ## Upgrading from Solr 8 to Solr 9
 
-SEEK 1.19 and later requires Solr 9.10.1. The SEEK configuration has changed substantially for Solr 9, and an index created with Solr 8 cannot be reused, so the existing index must be deleted and rebuilt after upgrading.
+SEEK 1.19 and later requires Solr 9.11.0. The SEEK configuration has changed substantially for Solr 9, and an index created with Solr 8 cannot be reused, so the existing index must be deleted and rebuilt after upgrading.
 
 If you are using [Docker Compose](docker/docker-compose) see [Upgrading from Solr 8 to Solr 9](docker/docker-compose#upgrading-from-solr-8-to-solr-9) in the Docker Compose guide instead.
 
@@ -151,7 +151,7 @@ After updating your SEEK installation, run:
 sh ./script/reset-docker-solr.sh
 ```
 
-This will stop the existing container, remove the old data volume, start a fresh container using the new _solr:9.10.1_ image, and trigger a full reindex automatically.
+This will stop the existing container, remove the old data volume, start a fresh container using the new _solr:9.11.0_ image, and trigger a full reindex automatically.
 
 ### Direct Installation
 
@@ -170,13 +170,13 @@ Remove the existing seek core data. The Solr 9 installer starts the service imme
 sudo rm -rf /var/solr/data/seek
 ```
 
-Download and install Solr 9.10.1. Note that the download URL path changed in Solr 9 from `lucene/solr/` to `solr/solr/`:
+Download and install Solr 9.11.0. Note that the download URL path changed in Solr 9 from `lucene/solr/` to `solr/solr/`:
 
 ```bash
 cd /opt
-sudo wget https://downloads.apache.org/solr/solr/9.10.1/solr-9.10.1.tgz
-sudo tar xzf solr-9.10.1.tgz solr-9.10.1/bin/install_solr_service.sh --strip-components=2
-sudo bash ./install_solr_service.sh solr-9.10.1.tgz
+sudo wget https://downloads.apache.org/solr/solr/9.11.0/solr-9.11.0.tgz
+sudo tar xzf solr-9.11.0.tgz solr-9.11.0/bin/install_solr_service.sh --strip-components=2
+sudo bash ./install_solr_service.sh solr-9.11.0.tgz
 ```
 
 Create the seek core using the updated SEEK configuration. Run the following from the root of your SEEK installation (in this example `/srv/rails/seek`):
