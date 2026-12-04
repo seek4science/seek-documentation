@@ -14,7 +14,7 @@ If you have any comments or feedback about a release, then please [Contact Us]({
 
 Release date: _4th December 2026_
 
-A patch release that fixes vulnerabilities.
+A patch release that fixes several vulnerabilities.
 
 **We strongly encourage updating your instance to this version.**
 
