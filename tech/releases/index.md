@@ -10,6 +10,14 @@ Please see [Getting FAIRDOM-SEEK]({{ "/get-seek" | relative_url }}) for details 
 
 If you have any comments or feedback about a release, then please [Contact Us]({{ "/contacting-us" | relative_url }}).
 
+## Version 1.18.7
+
+Release date: _4th December 2026_
+
+A patch release that fixes vulnerabilities.
+
+**We strongly encourage updating your instance to this version.**
+
 ## Version 1.18.6
 
 Release date: _26th November 2026_
