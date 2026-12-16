@@ -218,7 +218,7 @@ maintain your own copy, make sure the `solr` service uses the `fairdom/seek-solr
       - seek-solr-data:/var/solr/
 ```
 
-Then follow the normal [Upgrading between versions](#upgrading-between-versions) steps, but remove and recreate the Solr data volume after bringing the stack down:
+Then follow the normal [Upgrading between versions](#upgrading-between-versions) steps, but remove and recreate the Solr data volume after bringing the stack down. SEEK 1.19 also requires Redis, so make sure you have also followed the Redis steps described in [Upgrading between versions](#upgrading-between-versions) before starting:
 
 ```bash
 docker compose down
